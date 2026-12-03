@@ -1,0 +1,74 @@
+{
+  "name": "guidyy",
+  "version": "0.0.3",
+  "description": "Guidyy: a talking cursor that shows your users the way on your website. It points step by step across pages, fills forms with them by voice (English, Hindi, Hinglish, Gujarati), and explains why each detail is needed.",
+  "keywords": [
+    "accessibility",
+    "cursor",
+    "form-filling",
+    "guide",
+    "gujarati",
+    "hindi",
+    "i18n",
+    "in-app-guide",
+    "indian-languages",
+    "kyc",
+    "onboarding",
+    "product-tour",
+    "speech",
+    "tooltips",
+    "user-onboarding",
+    "voice",
+    "voice-assistant",
+    "walkthrough"
+  ],
+  "homepage": "https://github.com/jayShah1407/guidyy#readme",
+  "bugs": {
+    "url": "https://github.com/jayShah1407/guidyy/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jayShah1407/guidyy.git"
+  },
+  "license": "MIT",
+  "author": "Jay Shah",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/guidyy.global.js",
+  "jsdelivr": "./dist/guidyy.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "extension": "tsup && node scripts/build-extension.mjs",
+    "playground": "node scripts/serve-playground.mjs",
+    "e2e": "node test/e2e.mjs",
+    "try": "npm run extension && node scripts/open-with-extension.mjs",
+    "kyc": "node scripts/serve-kyc.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "jsdom": "^30.1.1",
+    "playwright-core": "^1.63.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.2"
+  }
+}
